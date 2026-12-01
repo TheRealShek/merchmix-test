@@ -1,0 +1,51 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #1f2937;
+  background: #f4f7f8;
+  --brand: #0f5b52;
+  --border: #d5dfe2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { width: min(960px, 100% - 2rem); margin-inline: auto; }
+.top { background: white; border-bottom: 1px solid var(--border); }
+.top .shell { display: flex; justify-content: space-between; align-items: center; min-height: 66px; gap: 1rem; font-weight: 700; }
+main { padding-block: 2rem; display: grid; gap: 1rem; }
+h1, h2, p { margin: 0 0 .75rem; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.2rem; }
+h2 small { font-size: .875rem; color: #435567; padding-left: .35rem; }
+.workspace-heading p { color: #435567; margin-bottom: 0; }
+.panel { background: white; border: 1px solid var(--border); border-radius: 12px; padding: clamp(1rem, 4vw, 1.5rem); }
+.login { width: min(100%, 440px); margin: 1rem auto; }
+form { display: grid; gap: .85rem; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+input:not([type=checkbox]), select, textarea {
+  width: 100%; border: 1px solid #95a8ad; border-radius: 6px; padding: .5rem .65rem; font: inherit; color: inherit;
+}
+textarea { resize: vertical; }
+button {
+  border: 1px solid var(--brand); border-radius: 6px; background: var(--brand); color: white;
+  font: inherit; font-weight: 600; padding: .45rem .8rem; cursor: pointer;
+}
+button.secondary { background: white; color: var(--brand); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #26728d; outline-offset: 2px; }
+.actions, .section-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.section-heading { justify-content: space-between; margin-bottom: .75rem; }
+.section-heading h2 { margin: 0; }
+.create { grid-template-columns: 3fr 1fr; }
+.wide { grid-column: 1 / -1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .65rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+thead { background: #f4f7f8; }
+tbody th { overflow-wrap: anywhere; max-width: 28ch; }
+tbody th small { display: block; font-size: .85rem; color: #435567; font-weight: 400; white-space: pre-wrap; }
+.priority { text-transform: capitalize; font-weight: 600; }
+.priority.high, .error { color: #9c2f26; }
+.priority.medium { color: #755305; }
+.priority.low, .success { color: #10634c; }
+.staff-actions { margin-top: 1rem; margin-bottom: .65rem; }
+@media (max-width: 500px) { .create { grid-template-columns: 1fr; } }
